@@ -36,7 +36,6 @@ ipython
 
 # Vision
 opencv-python
-sam-2
 
 # Misc
 requests
