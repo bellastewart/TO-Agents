@@ -1,0 +1,120 @@
+# vllm_h100 environment requirements
+#
+# Required conda env to run the Qwen models (and other vLLM-served models)
+# in this repo.
+#
+# GPU compatibility:
+#   - Built for NVIDIA H100 (sm_90).
+#   - Also works on A100 (sm_80) and L40S / Ada (sm_89).
+#   - NOT compatible with V100 (sm_70) -- use the vllm_v100 env instead.
+#   - FP8 kernels and FlashAttention-3 are H100-only; on A100 use bf16/fp16
+#     or AWQ/GPTQ quantization.
+#
+# System:
+#   Python 3.10.19
+#   CUDA 12.8 (via bundled nvidia-*-cu12 wheels)
+#
+# Create with:
+#   conda create -n vllm_h100 python=3.10 -y
+#   conda activate vllm_h100
+#   pip install -r requirements_vllm_h100.txt
+
+# --- core inference stack ---
+vllm==0.11.0
+torch==2.8.0
+torchaudio==2.8.0
+torchvision==0.23.0
+triton==3.4.0
+xformers==0.0.32.post1
+transformers==4.57.1
+tokenizers==0.22.1
+safetensors==0.6.2
+huggingface-hub==0.35.3
+hf-xet==1.1.10
+accelerate  # pulled in by transformers workflows
+
+# --- CUDA 12.8 runtime (H100/A100/L40S) ---
+nvidia-cublas-cu12==12.8.4.1
+nvidia-cuda-cupti-cu12==12.8.90
+nvidia-cuda-nvrtc-cu12==12.8.93
+nvidia-cuda-runtime-cu12==12.8.90
+nvidia-cudnn-cu12==9.10.2.21
+nvidia-cufft-cu12==11.3.3.83
+nvidia-cufile-cu12==1.13.1.3
+nvidia-curand-cu12==10.3.9.90
+nvidia-cusolver-cu12==11.7.3.90
+nvidia-cusparse-cu12==12.5.8.93
+nvidia-cusparselt-cu12==0.7.1
+nvidia-nccl-cu12==2.27.3
+nvidia-nvjitlink-cu12==12.8.93
+nvidia-nvtx-cu12==12.8.90
+cupy-cuda12x==13.6.0
+
+# --- quantization / structured decoding ---
+compressed-tensors==0.11.0
+gguf==0.17.1
+llguidance==0.7.30
+lm-format-enforcer==0.11.3
+outlines_core==0.2.11
+xgrammar==0.1.25
+
+# --- serving / API ---
+fastapi==0.119.0
+fastapi-cli==0.0.13
+uvicorn==0.37.0
+uvloop==0.22.1
+starlette==0.48.0
+httptools==0.7.1
+websockets==15.0.1
+python-multipart==0.0.20
+openai==2.5.0
+openai-harmony==0.0.4
+prometheus_client==0.23.1
+prometheus-fastapi-instrumentator==7.1.0
+
+# --- distributed / runtime ---
+ray==2.50.1
+msgpack==1.1.2
+msgspec==0.19.0
+pyzmq==27.1.0
+cloudpickle==3.1.1
+
+# --- numerics / data ---
+numpy==2.2.6
+scipy==1.15.3
+numba==0.61.2
+llvmlite==0.44.0
+pandas  # commonly needed for data analysis notebooks
+matplotlib==3.10.7
+pillow==12.0.0
+opencv-python-headless==4.12.0.88
+sentencepiece==0.2.1
+tiktoken==0.12.0
+einops==0.8.1
+soundfile==0.13.1
+soxr==1.0.0
+
+# --- multimodal (Qwen2.5-VL etc.) ---
+mistral_common==1.8.5
+
+# --- misc utilities ---
+pydantic==2.12.3
+pydantic_core==2.41.4
+pydantic-extra-types==2.10.6
+PyYAML==6.0.3
+regex==2025.9.18
+requests==2.32.5
+tqdm==4.67.1
+rich==14.2.0
+typer==0.19.2
+jiter==0.11.1
+jsonschema==4.25.1
+lark==1.2.2
+interegular==0.3.3
+depyf==0.19.0
+blake3==1.0.8
+cbor2==5.7.0
+partial-json-parser==0.2.1.1.post6
+py-cpuinfo==9.0.0
+psutil==7.1.0
+ninja==1.13.0
