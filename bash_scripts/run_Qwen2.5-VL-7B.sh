@@ -12,5 +12,5 @@ python -m vllm.entrypoints.openai.api_server \
   --trust-remote-code \
   --host 0.0.0.0 \
   --port 8000 \
-  --max-model-len 32768 \
+  --max-model-len 65536 \
   --limit-mm-per-prompt '{"image": 4, "video": 0}'
