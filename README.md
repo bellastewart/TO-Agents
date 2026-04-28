@@ -8,6 +8,37 @@ cd TO-Agents
 pip install -r requirements.txt
 ```
 
+## Full reproducible environment (locked versions)
+
+For a clean, fully-pinned setup — useful on shared filesystems like NERSC CFS where you want the env to live at a specific path:
+
+```bash
+# Create and activate a conda env at an absolute prefix
+# (replace /path/to/TO-Agents with wherever your repo / env should live)
+conda create --prefix /path/to/TO-Agents python=3.10 -y
+conda activate /path/to/TO-Agents
+conda config --set env_prompt '({name})'
+
+# Torch from the CUDA 12.4 index
+pip install torch==2.5.1 torchvision==0.20.1 torchaudio==2.5.1 \
+    --index-url https://download.pytorch.org/whl/cu124
+
+# Everything else (numpy/scipy/etc.) from the locked requirements
+pip install -r /path/to/TO-Agents/requirements-lock-simplified.txt
+
+# scikit-sparse Python package (precompiled wheel shipped with pyFANTOM)
+cd /path/to/TO-Agents/pyFANTOM
+pip install scikit-sparse-wheels/scikit_sparse-0.4.16-cp310-cp310-linux_x86_64.whl
+
+# CHOLMOD/SuiteSparse system library that the wheel links against
+conda install -c conda-forge suitesparse -y
+
+# Sanity check
+python -c "from sksparse.cholmod import cholesky; print('ok')"
+```
+
+If the sanity check prints `ok`, the environment is ready.
+
 ## Additional Setup
 
 After installing requirements, a couple extra steps are needed:
