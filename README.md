@@ -64,4 +64,9 @@ With this environment you can run the bash scripts to launch Qwen/Gemma models. 
 
 **GPU compatibility:** Built for H100 (sm_90). Also works on A100 (sm_80) and L40S/Ada (sm_89). Not compatible with V100 (sm_70). FP8 kernels and FlashAttention-3 are H100-only; on A100 use bf16/fp16 or AWQ/GPTQ quantization.
 
-Once models are running. Launch the pipeline with TO_stand.ipynb to get started. 
+Once models are running you can launch the pipeline with this notebook: 
+
+```bash
+TO_stand.ipynb 
+```
+to get started. 
