@@ -60,7 +60,7 @@ class AI_Judge(BaseChatAgent):
                 # Fallback: if JSON fails, try to find paths in history or use defaults
                 data = {}
 
-            # Retrieve paths from data or use established pyEDGE conventions
+            # Retrieve paths from data or use established pyFANTOM conventions
             screenshot_path_a = data.get("screenshot_path_a", "/orcd/pool/007/istewart/decode/LLM/screenshots/back.png")
             screenshot_path_b = data.get("screenshot_path_b", "/orcd/pool/007/istewart/decode/LLM/screenshots_revision_1/back.png")
 

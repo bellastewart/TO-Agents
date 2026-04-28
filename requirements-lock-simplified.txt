@@ -1,0 +1,112 @@
+# Minimal requirements to recreate the LLM environment.
+# Python 3.10 recommended. Install with: pip install -r requirements-lock-simplified.txt
+#
+# Notes:
+# - Torch wheels target CUDA 12.4. For CPU-only or different CUDA, install
+#   torch/torchvision/torchaudio first from https://pytorch.org/get-started/locally/
+# - SAM-2 is intentionally excluded.
+
+# Core scientific stack
+numpy==1.26.4
+scipy==1.15.3
+pandas==2.2.2
+scikit-learn==1.7.0
+scikit-image==0.25.2
+matplotlib==3.10.7
+seaborn==0.13.2
+pillow==11.1.0
+opencv-python==4.10.0.84
+
+# Deep learning
+torch==2.5.1
+torchvision==0.20.1
+torchaudio==2.5.1
+cupy-cuda12x==13.6.0
+transformers==4.47.0
+accelerate==1.2.0
+peft==0.15.2
+sentence-transformers==4.1.0
+safetensors==0.6.2
+huggingface-hub==0.35.3
+datasets==4.2.0
+tokenizers==0.21.4
+bitsandbytes==0.45.0
+einops==0.8.0
+
+# LLM clients / agent frameworks
+openai==1.84.0
+anthropic==0.46.0
+together==1.5.16
+google-genai==1.30.0
+google-generativeai==0.8.6
+instructor==1.8.3
+autogen-agentchat==0.2.40
+autogen-core==0.6.1
+llama-index-core==0.12.41
+llama-index-embeddings-huggingface==0.5.4
+langchain==0.3.25
+langchain-community==0.3.24
+langchain-core==0.3.64
+tiktoken==0.7.0
+
+# Pydantic
+pydantic==2.10.3
+pydantic-settings==2.9.1
+
+# Notebook / Jupyter
+jupyter==1.1.1
+jupyterlab==4.4.9
+notebook==7.4.7
+ipykernel==6.29.5
+ipywidgets==8.1.7
+nbconvert==7.16.6
+nbformat==5.10.4
+
+# Visualization / 3D / plotting
+plotly==6.2.0
+k3d==2.17.0
+panel==1.8.6
+bokeh==3.8.2
+mpld3==0.5.12
+pyvista==0.46.3
+vtk==9.5.2
+networkx==3.3
+igraph==0.11.9
+pyvis==0.3.2
+
+# PDF / document handling
+markdown2==2.5.3
+pdfkit==1.0.0
+pdfminer.six==20250506
+pypdfium2==4.30.0
+weasyprint==63.1
+reportlab==4.4.3
+python-pptx==1.0.2
+openpyxl==3.1.5
+mammoth==1.9.1
+EbookLib==0.18
+beautifulsoup4==4.13.4
+lxml==5.4.0
+
+# Web / app
+fastapi==0.115.9
+uvicorn==0.34.3
+gradio==5.12.0
+requests==2.32.5
+aiohttp==3.12.11
+playwright==1.55.0
+
+# Utilities
+tqdm==4.67.1
+python-dotenv==1.1.0
+PyYAML==6.0.3
+nest_asyncio==1.6.0
+rich==13.9.4
+joblib==1.5.1
+
+# pyFANTOM (FEA / numerics)
+# Note: scikit-sparse is installed via pyFANTOM/env_setup_from_wheel.sh (MKL-enabled CHOLMOD wheel).
+numba==0.65.1
+sympy==1.13.1
+pygmsh==7.1.17
+pynvml==13.0.1

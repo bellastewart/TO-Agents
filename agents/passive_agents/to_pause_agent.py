@@ -12,9 +12,9 @@ import os
 
 #to_agent with multiscreenshots
 
-# Core pyEDGE imports needed by TOAgent
-from pyEDGE.Physics import LinearElasticity
-from pyEDGE.CUDA import (
+# Core pyFANTOM imports needed by TOAgent
+from pyFANTOM.Physics import LinearElasticity
+from pyFANTOM.CUDA import (
     StructuredMesh3D,
     GeneralMesh,
     StructuredStiffnessKernel, 

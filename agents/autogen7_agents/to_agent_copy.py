@@ -15,9 +15,9 @@ from autogen_agentchat.base import Response
 
 from agents.autogen7_agents.pydantic_agent_copy import PydanticStructure
 
-# # Core pyEDGE imports (unchanged)
-from pyEDGE.Physics import LinearElasticity
-from pyEDGE.CUDA import (
+# # Core pyFANTOM imports (updated)
+from pyFANTOM.Physics import LinearElasticity
+from pyFANTOM.CUDA import (
     StructuredMesh3D,
     StructuredStiffnessKernel, 
     MultiGrid, 

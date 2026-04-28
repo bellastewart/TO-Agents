@@ -1,0 +1,30 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Secrets / local env
+.env
+.env.local
+
+# Conda / virtualenv installed into repo root
+bin/
+lib/
+lib64/
+include/
+share/
+etc/
+opt/
+ssl/
+conda-meta/
+compiler_compat/
+x86_64-conda-linux-gnu/
+k3d/
+
+# Notebook caches
+notebooks/.cache/
+notebooks/.ipynb_checkpoints/
+
+# Local data
+notebooks/original_TO_JSON/

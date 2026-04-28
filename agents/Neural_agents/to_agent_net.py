@@ -32,9 +32,9 @@ DEVICE = torch.device("cuda")
 torch.backends.cuda.matmul.allow_tf32 = True
 torch.backends.cudnn.allow_tf32 = True
 
-# Core pyEDGE imports needed by TOAgent
-from pyEDGE.Physics import LinearElasticity
-from pyEDGE.CUDA import (
+# Core pyFANTOM imports needed by TOAgent
+from pyFANTOM.Physics import LinearElasticity
+from pyFANTOM.CUDA import (
     StructuredMesh3D,
     GeneralMesh,
     StructuredStiffnessKernel,

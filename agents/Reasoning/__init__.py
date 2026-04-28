@@ -1,1 +1,1 @@
-from Reasoning.structure_generation import *
+from .structure_generation import *

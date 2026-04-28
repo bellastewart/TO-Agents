@@ -21,9 +21,9 @@ from transformers import (
     BitsAndBytesConfig
 )
 
-# Core pyEDGE imports needed by TOAgent
-from pyEDGE.Physics import LinearElasticity
-from pyEDGE.CUDA import (
+# Core pyFANTOM imports needed by TOAgent
+from pyFANTOM.Physics import LinearElasticity
+from pyFANTOM.CUDA import (
     StructuredMesh3D,
     GeneralMesh,
     StructuredStiffnessKernel, 
@@ -41,7 +41,7 @@ from pyEDGE.CUDA import (
     OC
 )
 
-from pyEDGE.visualizers import _3d
+from pyFANTOM.visualizers import _3d
 import cupy as cp
 import numpy as np
 import matplotlib.image as mpimg
