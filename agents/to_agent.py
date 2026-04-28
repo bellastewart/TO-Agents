@@ -407,12 +407,27 @@ class TOAgent(UserProxyAgent):
         except RuntimeError:
             pass
         
-        func = self.problem.capture_solution_screenshots
-        if asyncio.iscoroutinefunction(func):
-            asyncio.run(func(output_dir=screenshot_dir))
-        else:
-            func(output_dir=screenshot_dir)
+        # ===== ORIGINAL (commented out for trial) =====
+        # func = self.problem.capture_solution_screenshots
+        # if asyncio.iscoroutinefunction(func):
+        #     asyncio.run(func(output_dir=screenshot_dir))
+        # else:
+        #     func(output_dir=screenshot_dir)
+        # ===== END ORIGINAL =====
 
+        # ===== TRIAL: await the screenshot Task so PNGs actually get written =====
+        # Previously the returned Task from Jupyter's running-loop branch was
+        # discarded, so Playwright never finished before the agent moved on.
+        result = self.problem.capture_solution_screenshots(output_dir=screenshot_dir)
+
+        if asyncio.iscoroutine(result):
+            asyncio.run(result)
+        elif isinstance(result, asyncio.Task):
+            loop = asyncio.get_event_loop()
+            loop.run_until_complete(result)
+        # ===== END TRIAL =====
+
+        
     
         # print(f"\n📸 Capturing solution screenshots to {screenshot_dir}/...")
         # nest_asyncio.apply()
